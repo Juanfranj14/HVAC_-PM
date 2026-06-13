@@ -1,0 +1,23 @@
+# Datos crudos (NO versionar: son externos y pesados)
+DATASET/
+*.zip
+chiller_cache/
+figures/fcu_sampled/
+
+# Resultados regenerables
+figures/res_*.pkl
+figures/resultados_v2*.pkl
+figures/perm_*.pkl
+figures/validacion_significancia.pkl
+
+# Entorno y temporales
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+~$*
+*.tmp
+
+# Scripts temporales (no subir)
+hvac_predictive_maintenance/_f.py
+hvac_predictive_maintenance/_mv.py
