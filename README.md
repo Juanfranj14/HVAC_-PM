@@ -2,8 +2,9 @@
 
 Pipeline de detección y diagnóstico de fallos, estimación de vida útil remanente (RUL) y
 planificación del mantenimiento para cuatro activos de climatización (FCU, AHU, Chiller y Caldera),
-siguiendo el marco CRISP-DM en cinco etapas. Esta versión (**v2**) corrige la fuga de información de
-la validación, usa muestreo representativo del año completo y recupera la taxonomía multiclase del AHU.
+siguiendo el planteamiento metodológico del TFM en cinco etapas. Esta versión (**v2**) corrige la fuga de información de
+la validación, usa muestreo representativo del año completo y recupera la taxonomía multiclase del AHU, esta corrección minimiza 
+que el modelo alucine y de falsos positivos-negativos.
 
 Resultados honestos (validación sin fuga): **FCU** F1-macro 0,70 / AUC 0,955 · **Chiller** 0,74 / 0,978 ·
 **AHU** (8 clases) 0,75 / 0,975 · **Caldera** (sintética) 0,99 / 1,00.
