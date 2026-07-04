@@ -2,7 +2,7 @@
 
 Pipeline de detección y diagnóstico de fallos, estimación de vida útil remanente (RUL) y
 planificación del mantenimiento para cuatro activos de climatización (FCU, AHU, Chiller y Caldera),
-siguiendo el marco CRISP-DM en cinco etapas. Esta versión (**v2**) corrige la fuga de información de
+siguiendo el framework predictivo en cinco etapas. Esta versión (**v2**) corrige la fuga de información de
 la validación, usa muestreo representativo del año completo y adopta para el AHU una taxonomía de fallos por componente (compuerta OA, válvula de calor, válvula de frío y sesgo de sensor) corregida según el inventario del dataset.
 
 Resultados honestos (validación sin fuga). Línea base **v2**: **FCU** F1-macro 0,70 / AUC 0,955 · **Chiller** 0,74 / 0,978 ·
@@ -167,5 +167,5 @@ python make_rul_prophet_fig.py && python make_prophet_assets.py
 
 ## 7. Cita
 
-Trabajo Fin de Máster — Mantenimiento Predictivo HVAC. Datos: LBNL FDD; ASHRAE RP-1043
-(Comstock et al., 2011); ASHRAE AFDD Evaluation Dataset.
+Trabajo Fin de Máster —DESARROLLO DE UN PLAN DE MANTENIMIENTO INTEGRAL BASADO EN DATOS PARA INSTALACIONES DE CLIMATIZACIÓN EN UN CENTRO EDUCATIVO 
+MEDIANTE TÉCNICAS DE MACHINE LEARNING. Datos: LBNL FDD; ASHRAE RP-1043(Comstock et al., 2011); ASHRAE AFDD Evaluation Dataset.
