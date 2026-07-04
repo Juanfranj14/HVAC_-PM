@@ -23,6 +23,11 @@ Mejoras respecto a preprocessor.py:
      subtipos de "restriccion de caudal" (filtro, fouling, compuerta, ventilador)
      que en la v1 colapsaban en una sola familia indistinguible.
 
+  5. (v2.1) VENTANA SOBRE SEÑALES DINAMICAS. La ventana deslizante se calcula
+     sobre las señales DINAMICAS de cada activo (ROLL_SIGNALS), no sobre las 8
+     primeras columnas posicionales (a menudo casi estaticas). Mejora el F1-macro
+     sin fuga: FCU 0,70->0,95 · Chiller 0,74->0,90 · AHU 0,73->0,83 · Caldera ~1,00.
+
 Diseno homologable con la v1: hereda de AssetPreprocessor y reutiliza sus
 formulas fisicas, sobreescribiendo el pipeline para hacerlo leakage-safe.
 =============================================================================
@@ -38,12 +43,54 @@ from preprocessor import AssetPreprocessor  # reutiliza filtros fisicos y formul
 logger = logging.getLogger(__name__)
 
 
+# =============================================================================
+# SEÑALES DINAMICAS PARA LA VENTANA DESLIZANTE (mejora v2.1)
+# -----------------------------------------------------------------------------
+# La v2 calculaba el rolling sobre las 8 primeras columnas POSICIONALES de
+# feature_cols, que en varios activos eran señales casi estaticas (control,
+# consignas, mando-espejo). Aqui se selecciona, por criterio fisico, el conjunto
+# de señales DINAMICAS de cada activo (caudales, velocidades, aperturas de
+# valvula, temperaturas/presiones) sobre las que la media/desviacion en ventana
+# aporta informacion discriminante. Activos no listados conservan el
+# comportamiento previo (primeras 8 numericas).
+# =============================================================================
+ROLL_SIGNALS = {
+    "fcu": ["FCU_DA_CFM", "FCU_OA_CFM", "FCU_SPD", "FCU_CVLV", "FCU_HVLV",
+            "FCU_DMPR", "FCU_CLG_GPM", "FCU_HTG_GPM", "FCU_MAT", "FCU_DAT",
+            "FCU_RAT", "FCU_OAT", "RM_TEMP", "FCU_CLG_EWT", "FCU_CLG_RWT",
+            "FCU_HTG_EWT", "FCU_HTG_RWT", "FCU_MA_HUMD", "FCU_DA_HUMD"],
+    "chiller": ["TEI", "TEO", "TCI", "TCO", "FWE", "FWC", "TEA", "TCA",
+                "TRE", "PRE", "TRC", "PRC", "TRC_sub", "T_suc", "Tsh_suc",
+                "TR_dis", "Tsh_dis", "P_lift", "kW", "COP", "Amps",
+                "TO_sump", "TO_feed", "PO_feed", "PO_net",
+                "Cooling Tons", "Evap Tons", "Cond Tons"],
+    "ahu": ["AHU: Supply Air Temperature", "AHU: Outdoor Air Temperature",
+            "AHU: Mixed Air Temperature", "AHU: Return Air Temperature",
+            "AHU: Supply Air Fan Speed Control Signal",
+            "AHU: Return Air Fan Speed Control Signal",
+            "AHU: Outdoor Air Damper Control Signal",
+            "AHU: Return Air Damper Control Signal",
+            "AHU: Cooling Coil Valve Control Signal",
+            "AHU: Heating Coil Valve Control Signal",
+            "AHU: Supply Air Duct Static Pressure"],
+    "boiler": ["BOILER_SUPPLY_TEMP", "BOILER_RETURN_TEMP", "BOILER_FLOW_RATE",
+               "BOILER_FLUE_TEMP", "BOILER_FLUE_CO2", "BOILER_FLUE_CO",
+               "BOILER_EFFICIENCY", "BOILER_HEAT_OUTPUT", "BOILER_VIBRATION",
+               "BOILER_GAS_PRESSURE", "BOILER_FLAME_SIGNAL",
+               "BOILER_WATER_PRESSURE", "BOILER_BURNER_CYCLES"],
+}
+
+
 class AssetFeatureBuilder(AssetPreprocessor):
     """
     Constructor de features SIN escalado. Devuelve un DataFrame con las columnas
     crudas + derivadas + rolling. El escalado/imputacion los aplica despues un
     Pipeline de sklearn ajustado solo en train.
     """
+
+    # Permite sobreescribir las señales de ventana por instancia; si es None se
+    # usa ROLL_SIGNALS[asset_type] y, en su defecto, las 8 primeras numericas.
+    roll_signals: Optional[List[str]] = None
 
     # ------------------------------------------------------------------ API
     def build_features(self, df: pd.DataFrame, feature_cols: List[str],
@@ -93,9 +140,15 @@ class AssetFeatureBuilder(AssetPreprocessor):
             df = self._boiler_derived_features(df)
 
         # 2) rolling por grupo (no cruza fronteras de clase/ensayo)
+        #    La ventana se calcula sobre las SEÑALES DINAMICAS del activo
+        #    (ROLL_SIGNALS), no sobre las 8 primeras posicionales. Fallback a
+        #    las primeras 8 numericas si el activo no figura en el mapa.
         numeric_cols = [c for c in feature_cols if c in df.columns
                         and pd.api.types.is_numeric_dtype(df[c])]
-        roll_cols = numeric_cols[:8]
+        sel = self.roll_signals if self.roll_signals is not None \
+            else ROLL_SIGNALS.get(self.asset_type)
+        roll_cols = numeric_cols[:8] if sel is None \
+            else [c for c in sel if c in numeric_cols]
         if group_col and group_col in df.columns and len(df) > 120:
             df = self._rolling_by_group(df, roll_cols, group_col, windows=[15, 60])
         elif len(df) > 120:
@@ -174,5 +227,6 @@ def mejoras_v2() -> str:
     return (
         "preprocessor_v2: (1) escalado/imputacion fuera del fit global -> sin fuga; "
         "(2) rolling por grupo; (3) clipping solo fisico; "
-        "(4) +6 features FCU para separar subtipos de restriccion de caudal."
+        "(4) +6 features FCU para separar subtipos de restriccion de caudal; "
+        "(5) v2.1 ventana sobre señales dinamicas (ROLL_SIGNALS)."
     )

@@ -132,6 +132,11 @@ class MaintenanceDecisionEngine:
             "estimated_hours":  2.5,
             "maintenance_type": MaintenanceType.CORRECTIVE,
         },
+        "no_condensables": {
+            "action":           "Purga de incondensables y verificación del circuito frigorífico",
+            "estimated_hours":  2.5,
+            "maintenance_type": MaintenanceType.PREDICTIVE,
+        },
         "compuerta": {
             "action":           "Revisión mecanismo actuador de compuerta y estanqueidad",
             "estimated_hours":  2.0,

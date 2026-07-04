@@ -6,7 +6,7 @@ Cambios clave de carga respecto a la v1:
 
   FCU  : la v1 leia solo las PRIMERAS 300 filas de cada CSV (= primeras 5 horas
          del 1 de enero, una unica condicion operativa). Cada fichero tiene
-         525.600 filas (un anio a 1 min). Aqui se MUESTREA SISTEMATICAMENTE a lo
+         525.600 filas (1 year-a a 1 min). Aqui se MUESTREA SISTEMATICAMENTE a lo
          largo de todo el anio (~1 de cada 'step' filas) para capturar estaciones,
          dia/noche y rangos de carga -> los subtipos de restriccion de caudal
          pasan a ser separables. La columna Datetime fija el orden temporal para
@@ -34,10 +34,13 @@ N_ITER  = int(os.environ.get("N_ITER", "8"))
 # ------------------------------------------------------------------ rutas
 if platform.system() == "Windows":
     DATA_BASE = Path(r"C:\Users\juanf\Downloads\TFM\DATASET")
-    PROJ_DIR  = Path(r"C:\Users\juanf\Documents\Claude\Projects\TFM HVAC PM")
+    # Raiz del proyecto = carpeta de este propio fichero (portable, no editar al mover la carpeta)
+    PROJ_DIR  = Path(os.path.dirname(os.path.abspath(__file__)))
 else:
-    DATA_BASE = Path("/sessions/intelligent-youthful-mendel/mnt/TFM/DATASET")
-    PROJ_DIR  = Path("/sessions/intelligent-youthful-mendel/mnt/TFM HVAC PM")
+    # Rutas portables: la raiz del proyecto es la carpeta de este propio fichero,
+    # de modo que el pipeline se reproduce en cualquier equipo/sesion sin editar rutas.
+    PROJ_DIR  = Path(os.environ.get("TFM_PROJ_DIR", os.path.dirname(os.path.abspath(__file__))))
+    DATA_BASE = Path(os.environ.get("TFM_DATA_BASE", PROJ_DIR.parent / "TFM" / "DATASET"))
 CACHE_DIR = PROJ_DIR / "chiller_cache"
 FCU_DIR   = DATA_BASE / "LBNL_FDD_Data_Sets_FCU" / "LBNL_FDD_Dataset_FCU"
 AHU_DIR   = DATA_BASE / "Data Sets for AFDD Evauluation of Building FDD Algorithms"
@@ -174,16 +177,17 @@ def coerce_num(df):
         if df[c].dtype==object: df[c]=pd.to_numeric(df[c],errors="coerce")
     return df
 
-MZ22={"2007-08-28":3,"2007-08-29":3,"2007-09-05":3,"2007-09-06":3,"2007-08-31":4,
- "2007-09-02":4,"2008-05-15":4,"2007-08-30":5,"2007-09-01":5,"2008-02-12":5,
- "2008-05-06":5,"2008-05-07":5,"2008-05-08":5}
-SZCAV={"2017-03-18":6,"2017-03-21":6,"2017-03-22":6,"2017-03-23":6,"2017-03-12":7,
- "2017-03-15":7,"2017-03-16":7,"2017-03-19":7,"2017-03-20":7,"2017-03-24":7,
- "2017-03-31":7,"2017-03-11":8,"2017-03-25":8,"2017-03-26":8}
-SZVAV={"2017-09-14":6,"2017-09-15":6,"2017-09-18":6,"2017-09-19":6,"2017-09-11":7,
- "2017-09-12":8,"2017-09-22":8}
-AHU_NAMES={0:"Normal",1:"FalloBinario",3:"CompOAStuck",4:"HCValveLeak",5:"CCValveFault",
-           6:"Clase6",7:"Clase7",8:"Clase8"}
+# Mapas por COMPONENTE corregidos segun el inventario LBNL (Tablas 1-2,2-2,3-3,3-4):
+# 1=SensorBiasOA, 2=CompuertaOA, 3=ValvulaCalor, 4=ValvulaFrio
+MZ22={"2007-09-05":2,"2007-09-06":2,"2008-02-12":2,"2008-05-07":2,"2008-05-08":2,
+ "2007-08-28":3,"2007-08-29":3,"2007-08-30":3,
+ "2007-08-31":4,"2007-09-01":4,"2007-09-02":4,"2008-05-06":4,"2008-05-15":4}
+SZCAV={"2017-03-18":2,"2017-03-19":2,"2017-03-20":2,"2017-03-21":2,
+ "2017-03-22":3,"2017-03-23":3,"2017-03-24":3,"2017-03-25":3,"2017-03-26":3,
+ "2017-03-11":4,"2017-03-12":4,"2017-03-31":4,"2017-03-15":4,"2017-03-16":4}
+SZVAV={"2017-09-18":2,"2017-09-19":2,"2017-09-14":3,"2017-09-15":3,"2017-09-12":3,
+ "2017-09-11":4,"2017-09-22":4}
+AHU_NAMES={0:"Normal",1:"SensorBiasOA",2:"CompuertaOA",3:"ValvulaCalor",4:"ValvulaFrio"}
 
 def load_ahu(fname,date_map=None,fixed=1,step=1,nrows=None):
     fp=AHU_DIR/fname
@@ -201,9 +205,9 @@ def load_ahu(fname,date_map=None,fixed=1,step=1,nrows=None):
         labels=np.where(gt==0,0,fixed)
     df["fault_label"]=labels; return df
 
-AHU_FILES_V3 = [("MZVAV-1.csv",None,1,40000),("MZVAV-2-1.csv",None,1,22000),
-                ("MZVAV-2-2.csv",MZ22,1,38000),("SZCAV.csv",SZCAV,1,22000),
-                ("SZVAV.csv",SZVAV,1,16000)]
+AHU_FILES_V3 = [("MZVAV-1.csv",None,1,1,40000),("MZVAV-2-1.csv",None,3,1,22000),
+                ("MZVAV-2-2.csv",MZ22,1,1,38000),("SZCAV.csv",SZCAV,1,1,22000),
+                ("SZVAV.csv",SZVAV,1,1,16000)]
 AHU_MAX_PER_CLASS = 2500
 
 def run_ahu():
@@ -211,9 +215,10 @@ def run_ahu():
     # completa de 8 clases y cada clase pasa a cubrir varias fechas, lo que permite
     # un holdout por DIA (gold standard, sin fuga por adyacencia ni extrapolacion).
     dfs=[]
-    for fname,dmap,step,nr in AHU_FILES_V3:
-        d=load_ahu(fname,date_map=dmap,fixed=1,step=step,nrows=nr)
-        if d is not None and len(d): dfs.append(d)
+    for fname,dmap,fixed,step,nr in AHU_FILES_V3:
+        d=load_ahu(fname,date_map=dmap,fixed=fixed,step=step,nrows=nr)
+        if d is not None and len(d):
+            d=d[d["fault_label"]!=-1].copy(); d["src"]=fname; dfs.append(d)
     df=pd.concat(dfs,ignore_index=True)
     # balanceo por submuestreo sistematico (preserva orden temporal)
     parts=[]
@@ -226,13 +231,16 @@ def run_ahu():
     fb=AssetFeatureBuilder("ahu",scaler_type="robust")
     df_feat,feats=fb.build_features(df,cols,group_col="fault_label")
     X=df_feat[feats].values.astype(float); y=df["fault_label"].values
-    dates=df["_date"].astype(str).values
-    # HOLDOUT POR FECHA: 30% de las fechas de cada clase a test (dias completos fuera)
+    dates=df["_date"].astype(str).values; src=df["src"].values
+    # HOLDOUT POR DIA ESTRATIFICADO POR FUENTE: 30% de las fechas de cada (fuente,clase)
+    # a test (dias completos fuera, sin fuga; cada sistema/estacion presente en train).
     rng=np.random.RandomState(42); test_mask=np.zeros(len(df),bool)
-    for cl in np.unique(y):
-        cls_idx=np.where(y==cl)[0]; ud=np.unique(dates[cls_idx]); rng.shuffle(ud)
-        nte=max(1,int(round(len(ud)*0.30))); td=set(ud[:nte])
-        test_mask[cls_idx]=np.isin(dates[cls_idx], list(td))
+    for s_ in np.unique(src):
+        for cl in np.unique(y[src==s_]):
+            cls_idx=np.where((src==s_)&(y==cl))[0]; ud=np.unique(dates[cls_idx]); rng.shuffle(ud)
+            if len(ud)<2: continue
+            nte=max(1,int(round(len(ud)*0.30))); td=set(ud[:nte])
+            test_mask[cls_idx]=np.isin(dates[cls_idx], list(td))
     idx_tr=np.where(~test_mask)[0]; idx_te=np.where(test_mask)[0]
     if DO_TUNE:
         est,best=mv2.tune(X[idx_tr],y[idx_tr],n_iter=N_ITER,cv_splits=2,search_subsample=4000)

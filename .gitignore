@@ -5,10 +5,11 @@ chiller_cache/
 figures/fcu_sampled/
 
 # Resultados regenerables
-figures/res_*.pkl
-figures/resultados_v2*.pkl
-figures/perm_*.pkl
-figures/validacion_significancia.pkl
+figures/*.pkl
+
+# Backups y logs de trabajo (no versionar)
+*.broken_backup
+hvac_predictive_maintenance/run_v2.log
 
 # Entorno y temporales
 .venv/

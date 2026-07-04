@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).parent))
 from scheduler import MaintenanceDecisionEngine
 
-F = Path("/sessions/intelligent-youthful-mendel/mnt/TFM HVAC PM/figures")
+F = Path(__file__).resolve().parent.parent / "figures"   # <raíz>/figures (portátil)
 
 # HI real (mediana de la clase Normal = salud operativa) por activo
 def hi_normal_median(key):
@@ -22,24 +22,24 @@ def hi_normal_median(key):
 HI = {k: hi_normal_median(k) for k in ["fcu","chiller","ahu","boiler"]}
 
 # RUL de Prophet por activo (de make_prophet_assets); FCU arranca <60 -> urgente
-RUL = {"fcu": 12.0, "chiller": 220.0, "ahu": 63.0, "boiler": 397.0}
+RUL = {"fcu": 12.0, "chiller": 220.0, "ahu": 84.0, "boiler": 397.0}
 
 # Estado actual representativo de cada activo (activo monitorizado + fallo incipiente)
 ACTIVOS = [
-    dict(asset_id="FCU-UAH-101",  asset_type="FCU",     key="fcu",
+    dict(asset_id="FCL-CT-080-001",   asset_type="FCU",     key="fcu",
          fault_class=2, p_fault=1-HI["fcu"]/100,  nota="HI Normal ya en zona de alerta"),
-    dict(asset_id="CHILLER-401",  asset_type="CHILLER", key="chiller",
+    dict(asset_id="ENF-CT-080-001",   asset_type="CHILLER", key="chiller",
          fault_class=3, p_fault=1-HI["chiller"]/100, nota="Fallo LATENTE (Active Fault=0)"),
-    dict(asset_id="AHU-201",      asset_type="AHU",     key="ahu",
-         fault_class=11, p_fault=1-HI["ahu"]/100, nota="Degradación rápida"),
-    dict(asset_id="BOILER-301",   asset_type="BOILER",  key="boiler",
+    dict(asset_id="CLIMA-CT-080-001", asset_type="AHU",     key="ahu",
+         fault_class=4, p_fault=1-HI["ahu"]/100, nota="Válvula de batería de calor"),
+    dict(asset_id="CALD-CT-001-001",  asset_type="BOILER",  key="boiler",
          fault_class=8, p_fault=1-HI["boiler"]/100, nota="Margen amplio"),
 ]
 # taxonomía mínima (código -> label/categoría compatible con scheduler.FAULT_ACTIONS)
 TAX = {
     2: {"label":"Ensuciamiento batería (FCU)",   "category":"ensuciamiento"},
-    3: {"label":"No-condensables [LATENTE]",     "category":"valvula"},
-    11:{"label":"Compuerta OA / control (AHU)",  "category":"ahu_fault"},
+    3: {"label":"No-condensables [LATENTE]",     "category":"no_condensables"},
+    4: {"label":"Válvula batería de calor (AHU)","category":"ahu_fault"},
     8: {"label":"Ajuste de combustión (caldera)","category":"quemador"},
 }
 
@@ -75,7 +75,7 @@ fig.suptitle("Stage 5 (v2) — Planificación del mantenimiento con RUL de Proph
              fontweight="bold", fontsize=12, y=1.12)
 hdrs=["Activo","HI","Zona","RUL (Prophet)","Prioridad","Tipo","Deadline","Acción recomendada"]
 tbl=ax.table(cellText=filas, colLabels=hdrs, cellLoc="center", loc="center", bbox=[0,0,1,1],
-             colWidths=[0.12,0.05,0.10,0.13,0.10,0.10,0.12,0.28])
+             colWidths=[0.15,0.05,0.10,0.13,0.10,0.10,0.11,0.26])
 tbl.auto_set_font_size(False); tbl.set_fontsize(9)
 for j in range(len(hdrs)):
     tbl[0,j].set_facecolor("#1A3A5C"); tbl[0,j].set_text_props(color="white", fontweight="bold"); tbl[0,j].set_height(0.16)

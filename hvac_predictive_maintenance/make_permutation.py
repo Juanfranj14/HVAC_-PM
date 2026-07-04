@@ -48,9 +48,10 @@ def prep_chiller():
 
 def prep_ahu():
     dfs=[]
-    for fname,dmap,step,nr in r.AHU_FILES_V3:
-        d=r.load_ahu(fname,date_map=dmap,fixed=1,step=step,nrows=nr)
-        if d is not None and len(d): dfs.append(d)
+    for fname,dmap,fixed,step,nr in r.AHU_FILES_V3:
+        d=r.load_ahu(fname,date_map=dmap,fixed=fixed,step=step,nrows=nr)
+        if d is not None and len(d):
+            d=d[d["fault_label"]!=-1]; dfs.append(d)
     df=pd.concat(dfs,ignore_index=True)
     parts=[]
     for cl,g in df.groupby("fault_label"):

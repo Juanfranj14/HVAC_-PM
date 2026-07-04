@@ -2,12 +2,13 @@
 
 Pipeline de detección y diagnóstico de fallos, estimación de vida útil remanente (RUL) y
 planificación del mantenimiento para cuatro activos de climatización (FCU, AHU, Chiller y Caldera),
-siguiendo el planteamiento metodológico del TFM en cinco etapas. Esta versión (**v2**) corrige la fuga de información de
-la validación, usa muestreo representativo del año completo y recupera la taxonomía multiclase del AHU, esta corrección minimiza 
-que el modelo alucine y de falsos positivos-negativos.
+siguiendo el marco CRISP-DM en cinco etapas. Esta versión (**v2**) corrige la fuga de información de
+la validación, usa muestreo representativo del año completo y adopta para el AHU una taxonomía de fallos por componente (compuerta OA, válvula de calor, válvula de frío y sesgo de sensor) corregida según el inventario del dataset.
 
-Resultados honestos (validación sin fuga): **FCU** F1-macro 0,70 / AUC 0,955 · **Chiller** 0,74 / 0,978 ·
-**AHU** (8 clases) 0,75 / 0,975 · **Caldera** (sintética) 0,99 / 1,00.
+Resultados honestos (validación sin fuga). Línea base **v2**: **FCU** F1-macro 0,70 / AUC 0,955 · **Chiller** 0,74 / 0,978 ·
+**AHU** (5 clases, taxonomía por componente) 0,73 / 0,941 · **Caldera** (sintética) 0,99 / 1,00.
+Refinamiento **v2.1** (ventana deslizante sobre señales dinámicas, ver §8): **FCU** 0,95 / 0,998 · **Chiller** 0,90 / 0,993 ·
+**AHU** 0,83 / 0,964 · **Caldera** 1,00 / 1,00.
 
 ---
 
@@ -42,7 +43,8 @@ TFM HVAC PM/
 │   ├── make_validation.py   make_permutation.py  make_perm_fig.py   # Stage 6: validación
 │   └── gen_t1style.py                               # genera el cuaderno
 ├── figures/                            # salidas (PNG); los .pkl se regeneran
-├── TFM_HVAC_Pipeline_v2_completo.ipynb # cuaderno autoexplicativo (resultado)
+├── TFM_HVAC_Notebook_Final.ipynb       # cuaderno integrador final (entregable)
+├── TFM_HVAC_Pipeline_v2_completo.ipynb # cuaderno por etapas (detalle)
 └── Calculadora_Energia_HVAC.xlsx       # impacto energético (parametrizable)
 ```
 
@@ -105,7 +107,8 @@ reproducen de forma idéntica.
 
 - `figures/res_<activo>.pkl` — métricas, matriz de confusión y probabilidades por activo.
 - `figures/v2_*.png` — comparativa v1/v2, matrices de confusión, HI, RUL/Prophet, validación, cuadro de mando.
-- `TFM_HVAC_Pipeline_v2_completo.ipynb` — cuaderno con ecuaciones, resultados y figuras embebidas.
+- `TFM_HVAC_Notebook_Final.ipynb` — cuaderno integrador final (entregable): autodetecta la ruta del proyecto, ejecuta la FCU en vivo y resume los cuatro activos a partir de `figures/res_*.pkl`.
+- `TFM_HVAC_Pipeline_v2_completo.ipynb` — cuaderno por etapas con ecuaciones, resultados y figuras embebidas (detalle).
 
 ## 6. Verificación (Stage 6)
 
@@ -113,6 +116,54 @@ El cuaderno y los scripts `make_validation.py`/`make_permutation.py` aportan: ca
 Index (Brier/ECE), significancia frente a línea base (McNemar + IC bootstrap) e importancia por
 permutación. Validaciones pendientes para datos reales: GroupKFold, backtesting de Prophet y validación
 prospectiva (ver `Protocolo_Adquisicion_Datos_v2.docx`).
+
+## 8. Refinamiento v2.1 — ventana deslizante sobre señales dinámicas
+
+La selección de las señales sobre las que se calcula la ventana deslizante (media/desviación a 15 y
+60 min) era **posicional**: se tomaban las 8 primeras columnas de la lista de variables, que en varios
+activos son señales casi estáticas (modo de control, consignas, mando-espejo de actuador). El
+refinamiento v2.1 selecciona, por criterio físico, las **señales dinámicas** de cada activo —caudales,
+velocidades, aperturas de válvula, temperaturas y presiones— definidas en `preprocessor_v2.ROLL_SIGNALS`
+(configurable; los activos no listados conservan el comportamiento previo de las 8 primeras numéricas).
+
+Con la validación intacta (holdout en bloque sin fuga, `random_state=42`, 3 semillas) el F1-macro sube
+de forma marcada y estable, concentrada en la familia de restricción de caudal de la FCU que antes
+colapsaba:
+
+| Activo | F1 v2 → v2.1 | AUC v2 → v2.1 |
+|---|---|---|
+| FCU | 0,70 → **0,95** | 0,955 → 0,998 |
+| Chiller | 0,74 → **0,90** | 0,978 → 0,993 |
+| AHU | 0,73 → **0,83** | 0,941 → 0,964 |
+| Caldera (sintética) | 0,99 → **1,00** | 1,00 → 1,00 |
+
+La importancia por permutación confirma el hallazgo: las variables más discriminantes pasan a ser
+dinámicas de ventana (FCU `FCU_OA_CFM_std_60m`, `FCU_DA_CFM_std_15m`; Chiller `TCA_mean_60m`; AHU
+`Supply Air Duct Static Pressure_mean_15m`).
+
+### Regeneración completa (tras el refinamiento)
+
+Los scripts usan rutas portables (`Path(__file__).parent.parent`), por lo que se ejecutan sin editar
+nada. Desde `hvac_predictive_maintenance/`:
+
+```bash
+# 1) Resultados por activo (métricas + probabilidades + matriz de confusión)
+python run_pipeline_v2.py fcu && python run_pipeline_v2.py chiller   && python run_pipeline_v2.py ahu && python run_pipeline_v2.py boiler
+
+# 2) Figuras de clasificación, Health Index, validación y cuadro de mando
+python make_v2_figures.py && python make_v2_extra.py
+python make_hi_fig.py && python make_validation.py && python make_stage5_dashboard.py
+
+# 3) Importancia por permutación (4 activos + figura combinada)
+python make_permutation.py fcu && python make_permutation.py chiller   && python make_permutation.py ahu && python make_permutation.py boiler
+python make_perm_fig.py
+
+# 4) RUL: regresión lineal vs Prophet, y Prophet del HI de los 4 activos
+python make_rul_prophet_fig.py && python make_prophet_assets.py
+```
+
+> El cuaderno integrador final es `TFM_HVAC_Notebook_Final.ipynb` (autodetecta la ruta del proyecto,
+> ejecuta la FCU en vivo y resume los cuatro activos a partir de `figures/res_*.pkl`).
 
 ## 7. Cita
 

@@ -1,9 +1,10 @@
-Modelo,F1_macro,F1_weighted,Accuracy,AUC_OvR,t_ajuste_s
-Gradient Boosting,0.674,0.674,0.678,0.944,3.71
-Random Forest,0.667,0.667,0.681,0.939,2.39
-Arbol de decision,0.636,0.636,0.642,0.805,0.11
-Regresion logistica,0.477,0.477,0.493,0.843,2.57
-k-NN (k=5),0.429,0.429,0.434,0.81,0.02
-SVM (RBF),0.306,0.306,0.301,0.741,3.23
-Naive Bayes,0.237,0.237,0.276,0.728,0.02
-Baseline (Dummy),0.082,0.082,0.082,0.499,0.02
+Modelo,F1_macro,F1_weighted,Accuracy,AUC_OvR,t_fit_s,nota
+Baseline (Dummy),0.013,0.013,0.083,0.5,0.24,
+Naive Bayes,0.583,0.583,0.615,0.945,0.24,
+Arbol de decision,0.902,0.902,0.903,0.947,1.36,
+k-NN (k=5),0.577,0.577,0.576,0.873,0.24,
+Extra Trees,0.932,0.932,0.936,0.996,3.72,
+Random Forest,0.952,0.952,0.953,0.998,14.83,
+Gradient Boosting,0.977,0.977,0.977,1.0,18.98,
+SVM (RBF),0.122,0.122,0.166,0.664,7.42,train submuestreado=3996
+Regresion logistica,0.535,0.535,0.564,0.917,12.42,max_iter=600

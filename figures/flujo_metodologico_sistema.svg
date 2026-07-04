@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1300" viewBox="0 0 1180 1300" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1180" height="1300" fill="white"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="58" y="26" width="1098" height="196" rx="9" fill="#EEF3FA" stroke="#D7D7D2" stroke-width="1"/>
+<rect x="12" y="26" width="36" height="196" rx="4" fill="#1D1D1D"/>
+<text transform="translate(30,124) rotate(-90)" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">Adquisición de datos</text>
+<rect x="58" y="230" width="1098" height="590" rx="9" fill="#F7F7F5" stroke="#D7D7D2" stroke-width="1"/>
+<rect x="12" y="230" width="36" height="590" rx="4" fill="#1D1D1D"/>
+<text transform="translate(30,525) rotate(-90)" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">Monitorización y predicción de la condición</text>
+<rect x="58" y="828" width="1098" height="456" rx="9" fill="#EEF6EF" stroke="#D7D7D2" stroke-width="1"/>
+<rect x="12" y="828" width="36" height="456" rx="4" fill="#1D1D1D"/>
+<text transform="translate(30,1056) rotate(-90)" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">Ejecución y planificación del mantenimiento</text>
+<text transform="translate(138,372) rotate(-90)" text-anchor="middle" font-size="11" font-style="italic" font-weight="600" fill="#9A9A9A">Monitorización convencional (BMS)</text>
+<text transform="translate(404,384) rotate(-90)" text-anchor="middle" font-size="11" font-style="italic" font-weight="600" fill="#9A9A9A">Diagnóstico — Random Forest</text>
+<text transform="translate(704,384) rotate(-90)" text-anchor="middle" font-size="11" font-style="italic" font-weight="600" fill="#9A9A9A">Pronóstico — Prophet</text>
+<text transform="translate(208,1058) rotate(-90)" text-anchor="middle" font-size="11" font-style="italic" font-weight="600" fill="#9A9A9A">Ejecución del mantenimiento</text>
+<text transform="translate(660,1022) rotate(-90)" text-anchor="middle" font-size="11" font-style="italic" font-weight="600" fill="#9A9A9A">Planificación</text>
+<polyline points="540,78 540,94" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<polyline points="540,146 540,160" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<polyline points="540,212 540,254" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<polyline points="540,212 540,232 240,232 240,254" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<polyline points="540,212 540,232 840,232 840,254" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<polyline points="240,306 240,337" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<polyline points="240,419 240,460" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<rect x="243" y="430" width="18" height="14" rx="2" fill="white" opacity="0.92"/>
+<text x="252" y="441" text-anchor="middle" font-size="10" font-weight="600" fill="#444">Sí</text>
+<polyline points="540,306 540,340" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<polyline points="540,392 540,435" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<polyline points="840,306 840,340" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<polyline points="840,392 840,435" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<polyline points="540,517 540,545 690,545 690,562" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<rect x="547" y="524" width="18" height="14" rx="2" fill="white" opacity="0.92"/>
+<text x="556" y="535" text-anchor="middle" font-size="10" font-weight="600" fill="#444">Sí</text>
+<polyline points="840,517 840,545 690,545 690,562" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<rect x="819" y="524" width="18" height="14" rx="2" fill="white" opacity="0.92"/>
+<text x="828" y="535" text-anchor="middle" font-size="10" font-weight="600" fill="#444">Sí</text>
+<polyline points="240,512 240,674 371,674" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<polyline points="690,614 690,674 539,674" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<polyline points="455,715 455,755" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<rect x="458" y="726" width="18" height="14" rx="2" fill="white" opacity="0.92"/>
+<text x="467" y="737" text-anchor="middle" font-size="10" font-weight="600" fill="#444">Sí</text>
+<polyline points="455,809 455,830 330,830 330,846" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<polyline points="330,898 330,931" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<polyline points="330,1013 330,1054" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<rect x="333" y="1025" width="18" height="14" rx="2" fill="white" opacity="0.92"/>
+<text x="342" y="1036" text-anchor="middle" font-size="10" font-weight="600" fill="#444">Sí</text>
+<polyline points="330,1106 330,1134" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<polyline points="330,1186 330,1214" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<polyline points="414,972 474,972 474,1240 430,1240" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<rect x="465" y="997" width="18" height="14" rx="2" fill="white" opacity="0.92"/>
+<text x="474" y="1008" text-anchor="middle" font-size="10" font-weight="600" fill="#444">No</text>
+<polyline points="430,1240 498,1240" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<polyline points="430,1240 650,1240 650,972 675,972" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<polyline points="775,998 775,1046" fill="none" stroke="#4A4A4A" stroke-width="1.7" marker-end="url(#ar)"/>
+<polyline points="955,425 680,425 680,300 640,300" fill="none" stroke="#B3A9C4" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<text x="660" y="420" text-anchor="end" font-size="9.5" font-style="italic" fill="#9A90AC">histórico</text>
+<polyline points="955,422 948,422 948,300 940,300" fill="none" stroke="#B3A9C4" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<polyline points="640,366 900,366 900,420 955,425" fill="none" stroke="#B3A9C4" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<text x="884" y="360" text-anchor="end" font-size="9.5" font-style="italic" fill="#9A90AC">actualizar</text>
+<polyline points="940,378 950,378 950,420 955,426" fill="none" stroke="#B3A9C4" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<polyline points="555,782 1140,782 1140,300 1075,300" fill="none" stroke="#B3A9C4" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<polyline points="875,1072 1125,1072 1125,312 1075,310" fill="none" stroke="#B3A9C4" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<text x="1118" y="1066" text-anchor="end" font-size="9.5" font-style="italic" fill="#9A90AC">informes</text>
+<polyline points="622,1240 1060,1240 1060,593 1015,593" fill="none" stroke="#B3A9C4" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<text x="1054" y="1130" text-anchor="end" font-size="9.5" font-style="italic" fill="#9A90AC">evidencia</text>
+<polyline points="1015,539 1015,462" fill="none" stroke="#B3A9C4" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<text x="1070" y="505" text-anchor="start" font-size="9.5" font-style="italic" fill="#9A90AC">reentrenar</text>
+<polyline points="371,674 118,674 118,186 440,186" fill="none" stroke="#B3A9C4" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<rect x="109" y="421" width="18" height="14" rx="2" fill="white" opacity="0.92"/>
+<text x="118" y="432" text-anchor="middle" font-size="10" font-weight="600" fill="#444">No</text>
+<ellipse cx="540" cy="58" rx="48.0" ry="20.0" fill="#DCE7F6" stroke="#5E7FA8" stroke-width="1.3"/>
+<text x="540" y="61.8" text-anchor="middle" font-size="10.8" font-weight="600" fill="#2E4D72">Inicio</text>
+<rect x="440.0" y="94.0" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.3"/>
+<text x="540" y="116.9" text-anchor="middle" font-size="10.8" fill="#222">Adquirir datos (BMS / IoT)</text>
+<text x="540" y="130.7" text-anchor="middle" font-size="10.8" fill="#222">FCU · Chiller · AHU · Caldera</text>
+<rect x="440.0" y="160.0" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.3"/>
+<text x="540" y="182.9" text-anchor="middle" font-size="10.8" fill="#222">Preprocesar — preprocessor_v2</text>
+<text x="540" y="196.7" text-anchor="middle" font-size="10.8" fill="#222">variables derivadas + ventana</text>
+<rect x="140.0" y="254.0" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.3"/>
+<text x="240" y="276.9" text-anchor="middle" font-size="10.8" fill="#222">Monitorizar lecturas</text>
+<text x="240" y="290.7" text-anchor="middle" font-size="10.8" fill="#222">frente a consignas</text>
+<rect x="440.0" y="254.0" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.3"/>
+<text x="540" y="276.9" text-anchor="middle" font-size="10.8" fill="#222">Clasificar el modo de fallo</text>
+<text x="540" y="290.7" text-anchor="middle" font-size="10.8" fill="#222">Random Forest (model_v2)</text>
+<rect x="740.0" y="254.0" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.3"/>
+<text x="840" y="276.9" text-anchor="middle" font-size="10.8" fill="#222">Pronosticar el HI futuro</text>
+<text x="840" y="290.7" text-anchor="middle" font-size="10.8" fill="#222">Prophet (IC 95 %)</text>
+<polygon points="240,337.0 324.0,378 240,419.0 156.0,378" fill="#FBF1D9" stroke="#C99A3A" stroke-width="1.3"/>
+<text x="240" y="374.9" text-anchor="middle" font-size="10.6" fill="#7A5A12">¿Valor fuera</text>
+<text x="240" y="388.5" text-anchor="middle" font-size="10.6" fill="#7A5A12">de rango?</text>
+<rect x="440.0" y="340.0" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.3"/>
+<text x="540" y="362.9" text-anchor="middle" font-size="10.8" fill="#222">Health Index</text>
+<text x="540" y="376.7" text-anchor="middle" font-size="10.8" fill="#222">HI = 100·P(normal)</text>
+<rect x="740.0" y="340.0" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.3"/>
+<text x="840" y="362.9" text-anchor="middle" font-size="10.8" fill="#222">Estimar RUL</text>
+<text x="840" y="376.7" text-anchor="middle" font-size="10.8" fill="#222">(cruce de HI = 60)</text>
+<polygon points="540,435.0 624.0,476 540,517.0 456.0,476" fill="#FBF1D9" stroke="#C99A3A" stroke-width="1.3"/>
+<text x="540" y="472.9" text-anchor="middle" font-size="10.6" fill="#7A5A12">¿HI &lt; 60 %?</text>
+<text x="540" y="486.5" text-anchor="middle" font-size="10.6" fill="#7A5A12">(corto plazo)</text>
+<polygon points="840,435.0 924.0,476 840,517.0 756.0,476" fill="#FBF1D9" stroke="#C99A3A" stroke-width="1.3"/>
+<text x="840" y="472.9" text-anchor="middle" font-size="10.6" fill="#7A5A12">¿RUL &lt; 30 días?</text>
+<text x="840" y="486.5" text-anchor="middle" font-size="10.6" fill="#7A5A12">(largo plazo)</text>
+<rect x="145.0" y="460.0" width="190" height="52" rx="6" fill="#FCE4E2" stroke="#C9514B" stroke-width="1.3"/>
+<text x="240" y="482.9" text-anchor="middle" font-size="10.8" fill="#8A2F2A">Alarma de umbral</text>
+<text x="240" y="496.7" text-anchor="middle" font-size="10.8" fill="#8A2F2A">(línea base)</text>
+<path d="M955.0,278.0 a60.0,8 0 0 0 120,0 v44 a60.0,8 0 0 1 -120,0 Z" fill="#EFE6F6" stroke="#9B6FBE" stroke-width="1.3"/>
+<ellipse cx="1015" cy="278.0" rx="60.0" ry="8" fill="#EFE6F6" stroke="#9B6FBE" stroke-width="1.3"/>
+<text x="1015" y="296.9" text-anchor="middle" font-size="10.8" fill="#5E3D86">Base de datos</text>
+<text x="1015" y="310.7" text-anchor="middle" font-size="10.8" fill="#5E3D86">CMMS</text>
+<path d="M955.0,410.0 a60.0,8 0 0 0 120,0 v44 a60.0,8 0 0 1 -120,0 Z" fill="#EFE6F6" stroke="#9B6FBE" stroke-width="1.3"/>
+<ellipse cx="1015" cy="410.0" rx="60.0" ry="8" fill="#EFE6F6" stroke="#9B6FBE" stroke-width="1.3"/>
+<text x="1015" y="428.9" text-anchor="middle" font-size="10.8" fill="#5E3D86">Base de datos</text>
+<text x="1015" y="442.7" text-anchor="middle" font-size="10.8" fill="#5E3D86">de condición</text>
+<rect x="595.0" y="562.0" width="190" height="52" rx="6" fill="#FCE4E2" stroke="#C9514B" stroke-width="1.3"/>
+<text x="690" y="584.9" text-anchor="middle" font-size="10.8" fill="#8A2F2A">Emitir alerta predictiva</text>
+<text x="690" y="598.7" text-anchor="middle" font-size="10.8" fill="#8A2F2A">(diagnóstico + RUL)</text>
+<polygon points="455,633.0 539.0,674 455,715.0 371.0,674" fill="#FBF1D9" stroke="#C99A3A" stroke-width="1.3"/>
+<text x="455" y="670.9" text-anchor="middle" font-size="10.6" fill="#7A5A12">¿Existe un</text>
+<text x="455" y="684.5" text-anchor="middle" font-size="10.6" fill="#7A5A12">fallo potencial?</text>
+<rect x="355.0" y="755.0" width="200" height="54" rx="6" fill="#DCEFDF" stroke="#5E9468" stroke-width="1.3"/>
+<text x="455" y="778.9" text-anchor="middle" font-size="10.8" font-weight="600" fill="#356B40">Generar orden de trabajo</text>
+<text x="455" y="792.7" text-anchor="middle" font-size="10.8" font-weight="600" fill="#356B40">scheduler · prioridad/plazo</text>
+<rect x="913.0" y="539.0" width="204" height="54" rx="6" fill="#FCEFD9" stroke="#C77C0B" stroke-width="1.3"/>
+<text x="1015" y="562.9" text-anchor="middle" font-size="10.6" fill="#8A5A08">Validación + reentrenamiento</text>
+<text x="1015" y="576.5" text-anchor="middle" font-size="10.6" fill="#8A5A08">Brier · McNemar · permutación</text>
+<rect x="230.0" y="846.0" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.3"/>
+<text x="330" y="868.9" text-anchor="middle" font-size="10.8" fill="#222">Inspección in-situ y</text>
+<text x="330" y="882.7" text-anchor="middle" font-size="10.8" fill="#222">evaluación del activo</text>
+<polygon points="330,931.0 414.0,972 330,1013.0 246.0,972" fill="#FBF1D9" stroke="#C99A3A" stroke-width="1.3"/>
+<text x="330" y="968.9" text-anchor="middle" font-size="10.6" fill="#7A5A12">¿Requiere acción</text>
+<text x="330" y="982.5" text-anchor="middle" font-size="10.6" fill="#7A5A12">de mantenimiento?</text>
+<rect x="230.0" y="1054.0" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.3"/>
+<text x="330" y="1076.9" text-anchor="middle" font-size="10.8" fill="#222">Preparar herramientas</text>
+<text x="330" y="1090.7" text-anchor="middle" font-size="10.8" fill="#222">y repuestos</text>
+<rect x="230.0" y="1134.0" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.3"/>
+<text x="330" y="1156.9" text-anchor="middle" font-size="10.8" fill="#222">Reparación o</text>
+<text x="330" y="1170.7" text-anchor="middle" font-size="10.8" fill="#222">sustitución</text>
+<rect x="230.0" y="1214.0" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.3"/>
+<text x="330" y="1236.9" text-anchor="middle" font-size="10.8" fill="#222">Cumplimentar registros</text>
+<text x="330" y="1250.7" text-anchor="middle" font-size="10.8" fill="#222">de mantenimiento</text>
+<path d="M498.0,1214.0 h112 l12,12 v40 h-124 Z" fill="#F5F5EE" stroke="#9AA0A6" stroke-width="1.2"/>
+<text x="560" y="1236.9" text-anchor="middle" font-size="10.8" fill="#5A5A52">Formularios /</text>
+<text x="560" y="1250.7" text-anchor="middle" font-size="10.8" fill="#5A5A52">historial</text>
+<rect x="675.0" y="946.0" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.3"/>
+<text x="775" y="968.9" text-anchor="middle" font-size="10.8" fill="#222">Actualizar y reprogramar</text>
+<text x="775" y="982.7" text-anchor="middle" font-size="10.8" fill="#222">el plan de mantenimiento</text>
+<rect x="675.0" y="1046.0" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.3"/>
+<text x="775" y="1068.9" text-anchor="middle" font-size="10.8" fill="#222">Preparar informes según</text>
+<text x="775" y="1082.7" text-anchor="middle" font-size="10.8" fill="#222">el plan actualizado</text>
+</svg>

@@ -13,7 +13,7 @@ try:
     from scipy.stats import chi2; SCIPY=True
 except Exception: SCIPY=False
 
-F = Path("/sessions/intelligent-youthful-mendel/mnt/TFM HVAC PM/figures")
+F = (Path(__file__).resolve().parent.parent / "figures")
 ASSETS = [("fcu","FCU"),("chiller","Chiller"),("ahu","AHU"),("boiler","Caldera")]
 rng = np.random.RandomState(42)
 

@@ -6,7 +6,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-PROJ = Path("/sessions/intelligent-youthful-mendel/mnt/TFM HVAC PM")
+PROJ = Path(__file__).resolve().parent.parent
 F = PROJ / "figures"
 res = pickle.load(open(F / "resultados_v2.pkl", "rb"))
 

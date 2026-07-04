@@ -10,7 +10,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
-F = Path("/sessions/intelligent-youthful-mendel/mnt/TFM HVAC PM/figures")
+F = (Path(__file__).resolve().parent.parent / "figures")
 res = pickle.load(open(F / "resultados_v2.pkl", "rb"))  # consolidado (se reconstruye abajo)
 # usar los res_*.pkl individuales (tienen proba + y_true)
 ASSETS = [("fcu", "FCU — LBNL FDD (12 clases)"),

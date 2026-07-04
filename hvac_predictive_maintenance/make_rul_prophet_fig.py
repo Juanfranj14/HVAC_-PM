@@ -11,7 +11,7 @@ import logging
 logging.getLogger("prophet").setLevel(logging.ERROR)
 logging.getLogger("cmdstanpy").setLevel(logging.ERROR)
 
-F = Path("/sessions/intelligent-youthful-mendel/mnt/TFM HVAC PM/figures")
+F = (Path(__file__).resolve().parent.parent / "figures")
 UMBRAL, CRIT = 60.0, 45.0
 C_BLUE, C_RED, C_GREEN, C_ORA = "#1A3A5C", "#C0392B", "#1E8449", "#D68910"
 

@@ -20,7 +20,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from prophet import Prophet
 
-F = Path("/sessions/intelligent-youthful-mendel/mnt/TFM HVAC PM/figures")
+F = (Path(__file__).resolve().parent.parent / "figures")
 UMBRAL = 60.0
 ASSETS = [("fcu","FCU — LBNL FDD"),("chiller","Chiller — ASHRAE RP-1043"),
           ("ahu","AHU — ASHRAE AFDD"),("boiler","Caldera — sintético")]

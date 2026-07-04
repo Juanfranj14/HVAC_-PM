@@ -1,4 +1,0 @@
-  File "/sessions/intelligent-youthful-mendel/mnt/TFM HVAC PM/hvac_predictive_maintenance/run_pipeline_v2.py", line 256
-    out = {k:{kk:vv for kk,vv in r.items() if kk!='estimator'} for k,r in results.items(
-                                                                                       ^
-SyntaxError: '(' was never closed

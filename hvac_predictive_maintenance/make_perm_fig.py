@@ -4,7 +4,7 @@ import pickle
 from pathlib import Path
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-F = Path("/sessions/intelligent-youthful-mendel/mnt/TFM HVAC PM/figures")
+F = (Path(__file__).resolve().parent.parent / "figures")
 ASSETS=[("fcu","FCU — LBNL FDD","#1A3A5C"),("chiller","Chiller — RP-1043","#C0392B"),
         ("ahu","AHU — AFDD","#1E8449"),("boiler","Caldera — sintético","#D68910")]
 def short(s): return (s.replace("AHU: ","").replace("Control Signal","ctrl").replace("Temperature","T")

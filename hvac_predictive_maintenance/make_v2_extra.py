@@ -7,7 +7,7 @@ import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-PROJ = Path("/sessions/intelligent-youthful-mendel/mnt/TFM HVAC PM"); F = PROJ / "figures"
+PROJ = Path(__file__).resolve().parent.parent; F = PROJ / "figures"
 assets = ["fcu", "chiller", "ahu", "boiler"]
 base = {a: pickle.load(open(F / f"res_{a}.pkl", "rb")) for a in assets}
 tuned = {a: pickle.load(open(F / f"res_{a}_tuned.pkl", "rb")) for a in assets}
@@ -46,6 +46,6 @@ confusion_fig(base["chiller"],
     "Los fallos latentes (No-condensables, Exceso de aceite) se detectan pese a Active Fault=0",
     "v2_chiller_confusion.png")
 confusion_fig(base["ahu"],
-    "AHU v2 — Matriz de confusión normalizada (8 clases, holdout por DÍA)\n"
-    "Más datos + taxonomía completa recuperada; validación dejando días enteros fuera",
+    "AHU v2 — Matriz de confusión normalizada (taxonomía por COMPONENTE, 5 clases)\n"
+    "Etiquetado coherente por componente; holdout por día estratificado por fuente",
     "v2_ahu_confusion.png")
